@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Banking & Credit Risk Analysis - Day 1 Course Presentation</title>
+    <style>
+        @page {
+            size: A4 landscape;
+            margin: 0;
+        }
+        * {
+            box-sizing: border-box;
+            -webkit-print-color-adjust: exact;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b132b;
+            color: #f4f5f6;
+            font-size: 11pt;
+            line-height: 1.4;
+        }
+        .slide {
+            width: 297mm;
+            height: 210mm;
+            page-break-after: always;
+            position: relative;
+            background: linear-gradient(135deg, #0b132b 0%, #1c2541 100%);
+            padding: 20mm 25mm;
+            overflow: hidden;
+        }
+        /* Title Slide Layout */
+        .slide.title-slide {
+            display: block;
+            text-align: center;
+            padding-top: 50mm;
+            background: radial-gradient(circle at center, #1c2541 0%, #0b132b 100%);
+        }
+        .slide.title-slide h1 {
+            font-size: 36pt;
+            color: #64dfdf;
+            margin-bottom: 5mm;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .slide.title-slide h2 {
+            font-size: 18pt;
+            color: #e0e1dd;
+            font-weight: 400;
+            margin-bottom: 25mm;
+        }
+        .slide.title-slide .meta {
+            font-size: 12pt;
+            color: #bdc3c7;
+        }
+        /* Standard Header */
+        .slide-header {
+            border-bottom: 2px solid #3a506b;
+            padding-bottom: 4mm;
+            margin-bottom: 8mm;
+        }
+        .slide-header h2 {
+            font-size: 22pt;
+            color: #64dfdf;
+            margin: 0;
+            font-weight: 600;
+        }
+        .slide-header .slide-number {
+            position: absolute;
+            top: 20mm;
+            right: 25mm;
+            font-size: 11pt;
+            color: #5c677d;
+            font-weight: bold;
+        }
+        /* Content Structuring */
+        .content-container {
+            display: block;
+            height: 145mm;
+        }
+        .intro-text {
+            font-size: 12pt;
+            color: #e0e1dd;
+            margin-bottom: 6mm;
+            font-style: italic;
+        }
+        .grid-2 {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+        .col {
+            display: table-cell;
+            vertical-align: top;
+            padding-right: 8mm;
+        }
+        .col:last-child {
+            padding-right: 0;
+        }
+        /* Typography & Elements */
+        p {
+            margin-top: 0;
+            margin-bottom: 4mm;
+            color: #d1d5db;
+        }
+        ul, ol {
+            margin-top: 0;
+            margin-bottom: 5mm;
+            padding-left: 6mm;
+        }
+        li {
+            margin-bottom: 3mm;
+            color: #d1d5db;
+        }
+        strong {
+            color: #ffffff;
+        }
+        .highlight-box {
+            background-color: rgba(90, 24, 154, 0.2);
+            border-left: 4px solid #7209b7;
+            padding: 4mm 5mm;
+            margin-bottom: 5mm;
+            border-radius: 0 4px 4px 0;
+        }
+        .highlight-box.accent {
+            background-color: rgba(100, 223, 223, 0.08);
+            border-left: 4px solid #64dfdf;
+        }
+        .highlight-title {
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 1.5mm;
+            font-size: 11.5pt;
+        }
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 5mm;
+            font-size: 10pt;
+        }
+        th {
+            background-color: #3a506b;
+            color: #ffffff;
+            font-weight: 600;
+            text-align: left;
+            padding: 2.5mm 3.5mm;
+            border: 1px solid #1c2541;
+        }
+        td {
+            padding: 2.5mm 3.5mm;
+            border: 1px solid #3a506b;
+            color: #d1d5db;
+            background-color: rgba(28, 37, 65, 0.4);
+        }
+        tr:nth-child(even) td {
+            background-color: rgba(58, 80, 107, 0.2);
+        }
+        /* Math display styling */
+        .math-block {
+            text-align: center;
+            margin: 4mm 0;
+            font-size: 13pt;
+            background-color: rgba(11, 19, 43, 0.5);
+            padding: 3mm;
+            border-radius: 4px;
+            border: 1px solid #3a506b;
+        }
+        .math {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: bold;
+            color: #64dfdf;
+        }
+        /* Footer */
+        .slide-footer {
+            position: absolute;
+            bottom: 10mm;
+            left: 25mm;
+            right: 25mm;
+            border-top: 1px solid #1c2541;
+            padding-top: 3mm;
+            font-size: 9pt;
+            color: #5c677d;
+        }
+        .footer-left { float: left; }
+        .footer-right { float: right; }
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1 -->
+    <div class="slide title-slide">
+        <h1>Banking & Credit Risk Analysis</h1>
+        <h2>Course Module 1 — Day 1: Introduction to the Banking Ecosystem</h2>
+        <div class="meta">
+            <strong>Intensive 2-Week Professional Training Program</strong><br>
+            Level: Basic to Advanced &bull; Instructional Slides
+        </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Course Agenda & Learning Objectives</h2>
+            <div class="slide-number">02 / 30</div>
+        </div>
+        <div class="content-container">
+            <p class="intro-text">Welcome to Day 1. Today we dismantle the operational engine of financial institutions to study how risk and capital interact.</p>
+            <div class="grid-2">
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-box">
+                        <div class="highlight-title">Core Learning Modules for Today:</div>
+                        <ul>
+                            <li><strong>The Intermediation Engine:</strong> Understanding how macro-level maturity transformation generates yield.</li>
+                            <li><strong>Anatomy of the Bank Balance Sheet:</strong> Distinguishing bank asset/liability properties from traditional corporate accounting.</li>
+                            <li><strong>Revenue Mechanics:</strong> Deconstructing Net Interest Margin (NIM) and non-interest income streams.</li>
+                            <li><strong>The Regulatory Landscape:</strong> Tracing the evolution from Basel I to the foundational components of the Basel Accords.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col" style="width: 50%;">
+                    <p>By the conclusion of today's 30-slide module, you will understand not just <em>what</em> a bank reports on its financial statements, but <em>why</em> its structural vulnerabilities make sophisticated credit risk analysis an absolute operational imperative.</p>
+                    <div class="highlight-box accent">
+                        <div class="highlight-title">Key Target Metric:</div>
+                        <p>Develop the capability to parse an institutional annual report and isolate structural asset-liability mismatches.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>The Economic Role of Commercial Banks</h2>
+            <div class="slide-number">03 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>At their core, commercial banks act as the primary financial intermediaries in a modern market economy. They solve a fundamental market friction: the mismatch between economic agents who have surplus capital and those who require capital for productive investment.</p>
+            
+            <div class="grid-2">
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-title" style="color:#64dfdf;">Information Asymmetry Resolution</div>
+                    <p>Individual savers rarely possess the analytical expertise, time, or scale to assess the creditworthiness of a corporate borrower. Banks centralize this underwriting capability, minimizing systemic search and transaction costs.</p>
+                </div>
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-title" style="color:#64dfdf;">Risk Pool Diversification</div>
+                    <p>By aggregating massive pools of disparate deposits, banks can extend credit to hundreds of varied commercial sectors. This structural diversification ensures that localized individual loan defaults do not destabilize the aggregate supply of capital.</p>
+                </div>
+            </div>
+
+            <div class="highlight-box accent" style="margin-top: 4mm;">
+                <strong>Strategic Insight:</strong> A bank is essentially an information processing entity that prices, absorbs, and monitors economic credit risk on behalf of broader society.
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>The Mechanism of Maturity Transformation</h2>
+            <div class="slide-number">04 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>Maturity transformation is the operational lifeblood—and the fundamental vulnerability—of commercial banking operations. It is the process of borrowing capital at short-term maturities and lending it out at long-term maturities.</p>
+            
+            <div class="grid-2">
+                <div class="col" style="width: 45%;">
+                    <div class="highlight-title">The Funding Side (Short-Term Liabilities)</div>
+                    <p>Deposits are typically redeemable on demand or possess ultra-short maturities (e.g., 30-day term deposits). Consumers expect high liquidity and immediate access to these funds.</p>
+                </div>
+                <div class="col" style="width: 10%; text-align: center; font-size: 24pt; color: #64dfdf; padding-top: 10mm;">
+                    &rarr;
+                </div>
+                <div class="col" style="width: 45%;">
+                    <div class="highlight-title">The Lending Side (Long-Term Assets)</div>
+                    <p>Commercial mortgages, corporate infrastructure facilities, and industrial equipment financing require capital commitments spanning 5, 10, or 30 years.</p>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 4mm;">
+                <div class="highlight-title">The Transformation Premium & Liquidity Risk</div>
+                <p>Because long-term yields are traditionally higher than short-term funding rates (an upward-sloping yield curve), banks extract an arbitrage premium. However, this leaves the bank structurally exposed to sudden liquidity shocks and run risk if depositors demand cash simultaneously.</p>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>The Mechanics of Fractional Reserve Banking</h2>
+            <div class="slide-number">05 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>Modern banking operates via a fractional reserve framework. Banks do not hold the entirety of their deposits in liquid cash vaults; instead, they retain a minor fraction and deploy the remaining capital into income-generating loan assets.</p>
+            
+            <div class="highlight-box accent">
+                <div class="highlight-title">The Credit Creation Process</div>
+                <p>When a bank extends a loan, it does not physically hand out cash from its reserves. Instead, it simultaneously creates a new loan asset and a corresponding checkable deposit account for the borrower. In effect, commercial banks <strong>create money endogenous to the economic system</strong> through credit expansion.</p>
+            </div>
+
+            <p>This structural mechanism multiplies liquidity within the broader macroeconomic ecosystem, but it hinges entirely on the sustained psychological confidence of the market. If that systemic confidence fractures, the operational stability of the institution collapses.</p>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Deconstructing the Bank Balance Sheet</h2>
+            <div class="slide-number">06 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>To analyze a bank's credit risk, one must first master its balance sheet architecture. A bank's financial statements look drastically inverted compared to a traditional industrial enterprise or retail corporation.</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 50%;">ASSETS (Deployments of Capital)</th>
+                        <th style="width: 50%;">LIABILITIES & EQUITY (Sources of Capital)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Cash & Central Bank Reserves:</strong> Liquid primary reserves.</td>
+                        <td><strong>Customer Deposits:</strong> Demand accounts, savings, and short-term certificates.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Interbank Lending:</strong> Overnight loans to peer institutions.</td>
+                        <td><strong>Wholesale Funding:</strong> Commercial paper, medium-term notes, repo financing.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Investment Securities:</strong> Government bonds, corporate debt (HQLA).</td>
+                        <td><strong>Subordinated Debt:</strong> Hybrid tier-2 capital instruments.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>The Loan Portfolio (Gross Loans):</strong> Commercial, retail, real estate credit.</td>
+                        <td><strong>Provisions / Allowances:</strong> Deductions against loan losses.</td>
+                    </tr>
+                    <tr>
+                        <td><em>Less: Allowance for Credit Losses (ACL)</em> &rarr; Net Loans.</td>
+                        <td><strong>Shareholders' Equity:</strong> Common stock, retained earnings (Tier 1 buffer).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box">
+                <strong>Core Analytical Realization:</strong> For a corporate enterprise, a loan is a liability. For a bank, the <strong>loan is its core asset</strong>, while the money it "owes" to depositors represents its foundational operating liability.
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Deep Dive: Asset Classification (Liquid Reserves & Securities)</h2>
+            <div class="slide-number">07 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>Let us break down the asset components of the balance sheet, working down from highest liquidity to highest yield-bearing risk.</p>
+            
+            <ul>
+                <li><strong>Cash and Balances at Central Banks:</strong> Immediate, non-earning or low-earning reserves held to clear statutory limits and manage daily transactional outflows.</li>
+                <li><strong>Trading Assets vs. Investment Securities:</strong> Investment portfolios serve a dual purpose of generating yield and acting as a secondary reserve buffer. Under accounting standards, these are split into specific sub-portfolios:</li>
+            </ul>
+
+            <div class="grid-2" style="margin-top: 3mm;">
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-box accent">
+                        <div class="highlight-title">Available-for-Sale (AFS) / FVOCI</div>
+                        <p>Securities marked to fair value on the balance sheet. Unrealized gains/losses bypass the income statement and flow into Accumulative Other Comprehensive Income (AOCI) within Equity.</p>
+                    </div>
+                </div>
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-box">
+                        <div class="highlight-title">Held-to-Maturity (HTM) / Amortized Cost</div>
+                        <p>Securities the bank has the clear intent and capability to hold until maturity. Carried at amortized cost; market price fluctuations are ignored unless an other-than-temporary impairment occurs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Deep Dive: Asset Classification (The Loan Portfolio)</h2>
+            <div class="slide-number">08 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>The gross loan book represents the primary asset cluster and the epicentre of institutional credit risk exposure. It is traditionally segmented into major categories based on borrower profile and underlying cash flow source:</p>
+            
+            <ol>
+                <li><strong>Commercial & Industrial (C&I) Loans:</strong> Credit extended to corporate entities for operational expenditure, working capital loops, or capital investment projects. Typically backed by corporate cash flows or asset liens.</li>
+                <li><strong>Commercial Real Estate (CRE):</strong> Financing for income-generating properties (office buildings, logistics hubs, multifamily complexes) or construction/land development. Repayment depends heavily on lease dynamics and asset disposal.</li>
+                <li><strong>Residential Mortgages:</strong> Retail financing for consumer home purchases. Secured by the underlying property asset, presenting long-tail amortization structures.</li>
+                <li><strong>Consumer Lending:</strong> Credit cards, auto financing, and personal lines of credit. Often unsecured, exhibiting highly granular default dynamics driven by macroeconomic employment indicators.</li>
+            </ol>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>The Contra-Asset: Allowance for Credit Losses (ACL)</h2>
+            <div class="slide-number">09 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>Gross loans do not reflect the true economic value of a bank's lending book because a deterministic percentage of those loans will inevitably fail. Thus, banks maintain a critical accounting cushion: the <strong>Allowance for Credit Losses (ACL)</strong> (historically termed the Allowance for Loan and Lease Losses or ALLL).</p>
+            
+            <div class="grid-2">
+                <div class="col" style="width: 55%;">
+                    <p>The ACL is a contra-asset account deducted directly from gross loans on the balance sheet to arrive at <strong>Net Loans Receivable</strong>.</p>
+                    <div class="math-block">
+                        <span class="math">Net Loans = Gross Loans &minus; Allowance for Credit Losses</span>
+                    </div>
+                    <p>When an individual borrower defaults and recovery options are exhausted, the bank performs a <strong>Charge-off</strong>. The specific loan balance is removed from Gross Loans, and the ACL is reduced by an identical amount. Critically, a charge-off does <em>not</em> impact the current period P&L—that impact occurred previously through provisioning.</p>
+                </div>
+                <div class="col" style="width: 45%;">
+                    <div class="highlight-box accent">
+                        <div class="highlight-title">The Current Expected Credit Loss (CECL) Standard</div>
+                        <p>Modern global standards (CECL under US GAAP / IFRS 9 globally) require banks to provision for <strong>lifetime expected losses</strong> from the exact day a loan is originated, rather than waiting for an incurred loss event to transpire.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Deconstructing Bank Liabilities (The Funding Mix)</h2>
+            <div class="slide-number">10 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>A bank's liabilities define its funding stability and capital costs. Understanding the tiering of these liabilities is essential to assessing institutional resilience during structural credit downturns.</p>
+            
+            <ul>
+                <li><strong>Core Deposits:</strong> Granular, sticky client funds (CASA - Current Accounts and Savings Accounts). These represent low-beta liabilities that are highly non-sensitive to marginal market interest rate movements due to behavioral friction and government deposit insurance guarantees.</li>
+                <li><strong>Wholesale / Non-Core Funding:</strong> Large-ticket institutional deposits, syndicated repo facilities, and commercial paper blocks. These are highly price-sensitive, volatile funds that rapidly evaporate if the market perceives a deterioration in the bank’s underlying credit quality.</li>
+                <li><strong>Long-Term Debt / Subordinated Debt:</strong> Fixed-to-floating note issuances that provide long-duration structural funding, intentionally matching the extended maturity profile of the loan portfolio.</li>
+            </ul>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>The Equity Cushion: Insolvency Protection</h2>
+            <div class="slide-number">11 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>Shareholders' equity represents the ultimate net worth of the bank and acts as the foundational loss-absorption shield protecting depositors and senior creditors from institutional insolvency.</p>
+            
+            <div class="grid-2">
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-box">
+                        <div class="highlight-title">The Arithmetic of Solvency Loss</div>
+                        <p>Because banks operate at structurally elevated leverage ratios, a marginal systemic decline in asset value can fully erase the equity layer.</p>
+                        <p>If a bank has $100M in assets and $90M in liabilities, it holds $10M in equity. A mere 10% reduction in asset value wipes out the entire equity base, rendering the institution technically insolvent.</p>
+                    </div>
+                </div>
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-title">Components of Capital Buffers:</div>
+                    <ul>
+                        <li><strong>Common Stock & Paid-in Capital:</strong> The par value of shares and premium capital raised.</li>
+                        <li><strong>Retained Earnings:</strong> Cumulative, undistributed net profits reinvested back into the firm to sustain organic asset expansion.</li>
+                        <li><strong>AOCI:</strong> Comprehensive income metrics that account for volatile paper fluctuations in the available-for-sale investment books.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 12 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Understanding Off-Balance Sheet (OBS) Exposure</h2>
+            <div class="slide-number">12 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>An institutional credit analyst who restricts their review entirely to the reported balance sheet is fundamentally blind to a massive volume of structural credit exposure. Banks maintain extensive <strong>Off-Balance Sheet (OBS) commitments</strong>.</p>
+            
+            <div class="highlight-box accent">
+                <div class="highlight-title">Primary Varieties of OBS Commitments:</div>
+                <ol>
+                    <li><strong>Unused Credit Lines / Revolving Facilities:</strong> Contractual agreements permitting corporate clients to draw down cash on demand. Until drawn, they do not appear as loans, but the bank must maintain adequate liquidity to fund them instantly.</li>
+                    <li><strong>Letters of Credit (LCs):</strong> Financial guarantees ensuring a corporate client’s performance or payment obligation to a foreign supplier. If the client defaults, the bank is legally bound to step in and absorb the cash obligation.</li>
+                    <li><strong>Derivatives Contracts:</strong> Swaps, forwards, and options positions utilized for interest rate hedging or proprietary trading purposes. They carry extensive counterparty credit risk.</li>
+                </ol>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 13 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>The Anatomy of the Bank Income Statement</h2>
+            <div class="slide-number">13 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>A bank's income statement outlines its capability to generate recurring operational cash flow to continuously fund provisions and fortify retained earnings.</p>
+            
+            <div class="highlight-box">
+                <div class="highlight-title">Sequential P&L Architecture:</div>
+                <div style="font-family: monospace; font-size: 10.5pt; color: #64dfdf; line-height: 1.6; padding-left: 5mm;">
+                    + Gross Interest Income (Earned from Loans & Securities)<br>
+                    &minus; Gross Interest Expense (Paid on Deposits & Debt)<br>
+                    =================================================<br>
+                    = Net Interest Income (NII)<br>
+                    &minus; Provision for Credit Losses (P&L charges to build the ACL cushion)<br>
+                    + Non-Interest Income (Wealth management, investment banking fees, trading)<br>
+                    &minus; Non-Interest Expense (Salaries, tech infrastructure, overhead / "OPEX")<br>
+                    =================================================<br>
+                    = Pre-Tax Net Operating Income<br>
+                    &minus; Income Taxes<br>
+                    = Net Income
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 14 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Core Metrics: Net Interest Margin (NIM)</h2>
+            <div class="slide-number">14 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>Net Interest Margin (NIM) is the definitive efficiency ratio tracking a commercial bank's deployment of its core earning assets relative to funding costs.</p>
+            
+            <div class="math-block">
+                <span class="math">NIM = (Interest Income &minus; Interest Expense) &frasl; Average Earning Assets</span>
+            </div>
+
+            <div class="grid-2">
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-title">Drivers of NIM Compression & Expansion:</div>
+                    <ul>
+                        <li><strong>Yield Curve Slope:</strong> A steep curve optimizes maturity transformation spreads; a flat/inverted curve crushes NIM.</li>
+                        <li><strong>Competitive Dynamics:</strong> Intense local competition for granular deposits forces banks to bid up deposit rates, eroding margins.</li>
+                    </ul>
+                </div>
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-box accent">
+                        <div class="highlight-title">Earning Assets Definition:</div>
+                        <p>Includes only items actively yielding interest: loans, interbank placements, and investment debt portfolios. Excludes non-earning assets like physical cash vaults, fixed property plant, and equipment.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 15 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Core Metrics: Efficiency Ratio & Non-Interest Income</h2>
+            <div class="slide-number">15 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>To evaluate a bank's operational health, an analyst must look beyond interest dynamics and measure structural efficiency and revenue diversification.</p>
+            
+            <div class="grid-2">
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-title" style="color:#64dfdf;">The Efficiency Ratio</div>
+                    <p>Measures the cost required to generate a single dollar of core revenue. Lower numbers reflect optimal corporate execution.</p>
+                    <div class="math-block" style="font-size:11pt;">
+                        <span class="math">Efficiency Ratio = Non-Interest Expense &frasl; (Net Interest Income + Non-Interest Income)</span>
+                    </div>
+                </div>
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-title" style="color:#64dfdf;">Non-Interest Income Mix</div>
+                    <p>Fee-based income acts as a crucial structural hedge during cyclical periods of low or negative interest rates. A diversified income stream balances capital volatility when credit losses hit the net interest margin pipeline.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 16 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>The Interplay: Provisioning vs. Asset Quality</h2>
+            <div class="slide-number">16 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>Understanding the dynamic operational bridge between the balance sheet and the income statement is a primary requirement for institutional underwriting. This bridge is the <strong>Provision for Credit Losses</strong>.</p>
+            
+            <div class="grid-2">
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-box">
+                        <div class="highlight-title">Step 1: P&L Hit</div>
+                        <p>The bank anticipates an increase in credit risk across its loan books based on macro indicators. It charges the income statement through the <strong>Provision Expense</strong>.</p>
+                    </div>
+                    <div class="highlight-box accent">
+                        <div class="highlight-title">Step 2: Buffer Expansion</div>
+                        <p>This expense directly funnels into and increases the balance sheet’s <strong>Allowance for Credit Losses (ACL)</strong> contra-asset reserve pool.</p>
+                    </div>
+                </div>
+                <div class="col" style="width: 50%;">
+                    <p>When actual defaults transpire later down the line, they are absorbed directly by the ACL via charge-offs. </p>
+                    <p>If provisions fail to outpace deteriorating asset quality indicators, the ACL depletes rapidly, leaving the institution highly vulnerable to capital impairment if systemic loan write-downs accelerate.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 17 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>The Regulatory Imperative: Why Banks Are Regulated</h2>
+            <div class="slide-number">17 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>Unlike normal corporate entities, banks are subject to an extraordinary layer of strict regulatory oversight. Why can the free market not be left to self-regulate commercial banking activities?</p>
+            
+            <ul>
+                <li><strong>Systemic Risk & Contagion:</strong> Due to interbank lending markets and mutual exposures, the failure of a single large institution can trigger an immediate cascading domino effect across the global financial system.</li>
+                <li><strong>Asymmetric Information:</strong> Retail depositors cannot continuously track a bank's daily asset risk metrics. Regulation steps in to safeguard public deposits and enforce standardized capital transparency.</li>
+                <li><strong>The Moral Hazard problem:</strong> Because governments provide safety nets (e.g., Deposit Insurance, Central Bank Lender of Last Resort), banks are naturally incentivized to assume excess risk to maximize equity returns. Regulation serves as the necessary counter-balancing constraint.</li>
+            </ul>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 18 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>The Genesis of Global Standards: Basel Committee</h2>
+            <div class="slide-number">18 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>The Basel Committee on Banking Supervision (BCBS) was established in 1974 by the central bank governors of the G10 nations following notable cross-border institutional failures (e.g., Herstatt Bank). </p>
+            
+            <div class="highlight-box accent">
+                <div class="highlight-title">The Legal Nature of Basel Frameworks:</div>
+                <p>The Basel guidelines do not possess the force of direct international law. Instead, they represent rigorous regulatory standards designed to be formally adapted and codified into local statutory law by individual sovereign national regulators (e.g., the Fed in the US, the ECB in Europe, the RBI in India).</p>
+            </div>
+
+            <p>The core objective of the framework is to eliminate competitive inequalities across global banking networks by establishing uniform, harmonized minimum regulatory capital requirements.</p>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 19 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Basel I (1988): The Initial Capital Framework</h2>
+            <div class="slide-number">19 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>The 1988 Basel Accord (Basel I) represented the first international attempt to tie a bank's regulatory capital obligations directly to the credit risk profile of its asset deployments.</p>
+            
+            <div class="highlight-box">
+                <div class="highlight-title">The Foundation: 8% Minimum Risk Capital Ratio</div>
+                <p>Basel I mandated that banks must maintain a total capital cushion equal to at least 8% of their aggregated risk-weighted assets.</p>
+                <div class="math-block">
+                    <span class="math">Capital Ratio = Total Capital &frasl; Risk-Weighted Assets (RWA) &ge; 8%</span>
+                </div>
+            </div>
+
+            <p>Assets were assigned crude, rigid risk categories (0%, 20%, 50%, 100%) based entirely on the borrower classification, completely ignoring individual financial health variations.</p>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 20 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Deconstructing Basel I Risk-Weight Buckets</h2>
+            <div class="slide-number">20 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>Under Basel I, asset values were multiplied by rigid statutory weights to calculate the total Risk-Weighted Assets denominator:</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">Risk Weight</th>
+                        <th style="width: 40%;">Asset Categories Included</th>
+                        <th style="width: 40%;">Regulatory Rationale</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>0%</strong></td>
+                        <td>Cash, sovereign government bonds (e.g., US Treasuries).</td>
+                        <td>Assumed to carry zero credit default risk.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>20%</strong></td>
+                        <td>Claims on OECD banks, public sector entities.</td>
+                        <td>Highly regulated, institutional counterparty profile.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>50%</strong></td>
+                        <td>Residential mortgages.</td>
+                        <td>Secured by stable real estate assets.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>100%</strong></td>
+                        <td>All private commercial loans, corporate debt.</td>
+                        <td>Standard private enterprise commercial credit risk.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight-box accent" style="margin-top: 3mm;">
+                <strong>Crucial Limitation:</strong> A highly unstable corporate startup and a blue-chip AAA multinatonal conglomerate both incurred an identical 100% risk weight, creating clear capital mispricing.
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 21 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>The Major Vulnerabilities of Basel I</h2>
+            <div class="slide-number">21 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>The structural simplicity of Basel I led to significant unintended consequences and regulatory gaps across the global banking landscape:</p>
+            
+            <ul>
+                <li><strong>Regulatory Arbitrage:</strong> Because all corporate risk carried a 100% weight, banks sold off their safe, low-yielding corporate loans and hoarded highly risky corporate assets to maximize yield on the exact same capital footprint.</li>
+                <li><strong>No Differentiation for Credit Quality:</strong> The framework completely lacked the granularity required to price individual credit risk based on financial health or collateral structuring.</li>
+                <li><strong>Ignoring Other Risk Pillars:</strong> It focused purely on credit risk, leaving banks uncapitalized against massive operational failures or severe market trading volatility.</li>
+            </ul>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 22 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Introduction to Basel II: The Three Pillars</h2>
+            <div class="slide-number">22 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>Released in June 2004, Basel II comprehensively revamped global banking regulation by shifting away from a simplistic formula toward a rigorous <strong>Three-Pillar Architectural Framework</strong>.</p>
+            
+            <div class="grid-2">
+                <div class="col" style="width: 33.3%;">
+                    <div class="highlight-box" style="height: 95mm;">
+                        <div class="highlight-title" style="color:#64dfdf;">Pillar 1:<br>Minimum Capital Requirements</div>
+                        <p style="font-size:10pt;">Refines the calculation of RWA by expanding risk coverage to encompass three distinct dimensions: Credit Risk, Market Risk, and Operational Risk.</p>
+                    </div>
+                </div>
+                <div class="col" style="width: 33.3%;">
+                    <div class="highlight-box accent" style="height: 95mm;">
+                        <div class="highlight-title" style="color:#ffffff;">Pillar 2:<br>Supervisory Review</div>
+                        <p style="font-size:10pt;">Empowers national regulators to evaluate internal bank governance. Introduces the <strong>ICAAP</strong> framework, allowing supervisors to demand capital levels above the Pillar 1 minimums.</p>
+                    </div>
+                </div>
+                <div class="col" style="width: 33.3%;">
+                    <div class="highlight-box" style="height: 95mm;">
+                        <div class="highlight-title" style="color:#64dfdf;">Pillar 3:<br>Market Discipline</div>
+                        <p style="font-size:10pt;">Enforces exhaustive public disclosure requirements covering risk profiles, capital adequacy, and asset composition to foster institutional transparency.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 23 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Basel II Pillar 1: The Modern RWA Calculation</h2>
+            <div class="slide-number">23 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>Basel II expanded the denominator of the regulatory capital ratio. A bank must now hold sufficient capital buffers to offset three distinct forms of operational risk.</p>
+            
+            <div class="math-block">
+                <span class="math">Total Risk-Weighted Assets (RWA) = RWA<sub>Credit</sub> + RWA<sub>Market</sub> + RWA<sub>Operational</sub></span>
+            </div>
+
+            <div class="grid-2" style="margin-top: 4mm;">
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-title">Market Risk Component</div>
+                    <p>The risk of losses on trading book positions resulting from adverse movements in market prices (interest rates, equities, foreign exchange, commodities).</p>
+                </div>
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-title">Operational Risk Component</div>
+                    <p>The risk of direct or indirect financial loss resulting from inadequate or failed internal processes, human error, system technical breakdowns, or external legal/fraud events.</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 24 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Basel II Credit Risk Approaches</h2>
+            <div class="slide-number">24 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>For calculating the critical <span class="math">RWA<sub>Credit</sub></span> component, Basel II introduced a pivotal dual choice for commercial banks, shifting from absolute external mandates to institutional self-assessment modeling.</p>
+            
+            <div class="grid-2">
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-box accent">
+                        <div class="highlight-title">The Standardized Approach (SA)</div>
+                        <p>Risk weights depend on external credit assessments provided by recognized rating agencies (S&P, Moody's, Fitch). </p>
+                        <p>For instance, an AAA-rated corporate borrower receives a highly favorable 20% risk weight, whereas a BB-rated corporate borrower incurs a severe 150% risk weight.</p>
+                    </div>
+                </div>
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-box">
+                        <div class="highlight-title">Internal Ratings-Based Approach (IRB)</div>
+                        <p>Subject to rigorous supervisory approval, banks are authorized to deploy their own internal statistical risk models to quantify credit metrics. </p>
+                        <p>This path directly branches into <strong>Foundation IRB (FIRB)</strong> and <strong>Advanced IRB (AIRB)</strong> frameworks, which form the technical analytical core of Week 2.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 25 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>The Capital Tiering Framework (Tier 1 vs. Tier 2)</h2>
+            <div class="slide-number">25 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>Not all regulatory capital possesses an identical capability to absorb credit defaults. Regulators strictly segregate capital instruments based on their structural loss-absorption characteristics.</p>
+            
+            <ul>
+                <li><strong>Tier 1 Capital (Going-Concern Capital):</strong> Capital that absorbs losses instantaneously while the institution remains legally solvent and operational. It is the primary indicator of balance sheet strength.</li>
+                <ul>
+                    <li><strong>Common Equity Tier 1 (CET1):</strong> Common stock, retained earnings, and accumulated comprehensive income. This is the absolute purest financial cushion.</li>
+                    <li><strong>Additional Tier 1 (AT1):</strong> Preferred shares and hybrid instruments (e.g., Contingent Convertible "CoCo" bonds) that lack a maturity date and can write down or convert to equity if CET1 falls below fixed thresholds.</li>
+                </ul>
+                <li><strong>Tier 2 Capital (Gone-Concern Capital):</strong> Capital that absorbs losses only during formal bankruptcy or liquidation procedures. Includes subordinated debt notes and limited tranches of general loan loss allowances.</li>
+            </ul>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 26 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Practical Case Exercise Intro: Spreading & Parsing</h2>
+            <div class="slide-number">26 / 30</div>
+        </div>
+        <div class="content-container">
+            <p class="intro-text">To contextualize these theoretical mechanics, we will walk through a practical asset-liability parsing exercise utilizing data from a real commercial bank report.</p>
+            
+            <p>Consider the raw financial statement extracts for <em>Apex Global Bank Corp</em>. Our core analytical objective is to isolate interest-earning assets from non-earning assets, identify structural maturity concentrations, and compute the baseline capital metrics.</p>
+            
+            <div class="highlight-box accent">
+                <div class="highlight-title">The Operational Challenge:</div>
+                <p>Apex Bank exhibits an aggressive funding mix heavily dependent on volatile institutional commercial paper, matched against a long-duration illiquid commercial infrastructure loan portfolio. We will walk through the extraction mapping on the subsequent slides.</p>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 27 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Case Data: Balance Sheet & P&L Extraction Tables</h2>
+            <div class="slide-number">27 / 30</div>
+        </div>
+        <div class="content-container">
+            <div class="grid-2">
+                <div class="col" style="width: 50%;">
+                    <table>
+                        <thead>
+                            <tr><th>Balance Sheet Line Item</th><th style="text-align:right;">Amount ($M)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Cash & Central Bank Deposits</td><td style="text-align:right;">1,200</td></tr>
+                            <tr><td>US Treasury Securities (HTM)</td><td style="text-align:right;">3,500</td></tr>
+                            <tr><td>Gross Corporate C&I Loans</td><td style="text-align:right;">12,000</td></tr>
+                            <tr><td>Allowance for Credit Losses (ACL)</td><td style="text-align:right;">(350)</td></tr>
+                            <tr><td>Physical Branch Property & Plant</td><td style="text-align:right;">450</td></tr>
+                            <tr><td><strong>Total Assets</strong></td><td style="text-align:right;"><strong>16,800</strong></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col" style="width: 50%;">
+                    <table>
+                        <thead>
+                            <tr><th>P&L / Capital Line Item</th><th style="text-align:right;">Amount ($M)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Gross Interest Income Generated</td><td style="text-align:right;">840</td></tr>
+                            <tr><td>Gross Interest Expense Incurred</td><td style="text-align:right;">320</td></tr>
+                            <tr><td>Provision for Credit Losses</td><td style="text-align:right;">85</td></tr>
+                            <tr><td>Common Equity Tier 1 (CET1) Capital</td><td style="text-align:right;">1,100</td></tr>
+                            <tr><td>Tier 2 Subordinated Debt Notes</td><td style="text-align:right;">400</td></tr>
+                            <tr><td>Unused Corporate Revolving Lines (OBS)</td><td style="text-align:right;">2,500</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <p style="font-size: 10pt; margin-top: 2mm;">* Note: The $3,500M US Treasury securities are held at amortized cost, and the $12,000M gross corporate loan book includes $1,200M in non-accrual or stressed commercial lending exposures.</p>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 28 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Exercise Workshop Step 1: Isolating Earning Assets</h2>
+            <div class="slide-number">28 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>Our first analytical objective is to calculate the <strong>Average Earning Assets</strong> baseline, which acts as the crucial denominator for Net Interest Margin (NIM) mapping.</p>
+            
+            <div class="grid-2">
+                <div class="col" style="width: 55%;">
+                    <div class="highlight-box">
+                        <div class="highlight-title">Earning Asset Mapping Logic:</div>
+                        <ul>
+                            <li><strong>Include:</strong> US Treasuries ($3,500M) and Gross Corporate Loans ($12,000M). Both directly generate interest income streams.</li>
+                            <li><strong>Exclude:</strong> Cash & Central Bank Deposits ($1,200M) — assumed here as non-interest clearing lines; and Physical Property ($450M).</li>
+                            <li><strong>The Core Rule:</strong> Utilize <strong>Gross Loans</strong> rather than net loans for calculation, as the interest coupon is generated off the full outstanding contractual principal block.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col" style="width: 45%;">
+                    <div class="highlight-box accent" style="text-align: center; padding: 8mm 5mm;">
+                        <div class="highlight-title">Calculated Total Earning Assets:</div>
+                        <div style="font-size: 24pt; font-weight: bold; color: #64dfdf; margin: 4mm 0;">$15,500 M</div>
+                        <p style="font-size: 10pt; text-align: left;">Formula: $3,500M (Treasuries) + $12,000M (Gross Loans) = $15,500M</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 29 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Exercise Workshop Step 2: Deriving Core NIM</h2>
+            <div class="slide-number">29 / 30</div>
+        </div>
+        <div class="content-container">
+            <p>With Earning Assets established at $15,500M, we map the Net Interest Margin (NIM) using the financial performance metrics reported on Slide 27.</p>
+            
+            <ol>
+                <li>Calculate Net Interest Income (NII): <span class="math">NII = $840M 	ext{ (Interest Income)} - $320M 	ext{ (Interest Expense)} = \mathbf{\$520M}</span></li>
+                <li>Apply the isolated Earning Assets denominator ($15,500M) into the master formula:</li>
+            </ol>
+
+            <div class="math-block">
+                <span class="math">NIM = \$520M &frasl; \$15,500M = 0.033548 = \mathbf{3.355\%}</span>
+            </div>
+
+            <div class="highlight-box accent">
+                <div class="highlight-title">Analytical Evaluation:</div>
+                <p>A NIM of 3.355% indicates a solid interest-generation engine. However, the analyst must evaluate whether this spread is driven by genuine underwriting quality or if it represents a high risk premium stemming from high-yielding, volatile corporate exposures.</p>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+    <!-- SLIDE 30 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h2>Summary & Outlook for Day 2: Fundamentals Mastered</h2>
+            <div class="slide-number">30 / 30</div>
+        </div>
+        <div class="content-container">
+            <p class="intro-text">Today we established the foundational groundwork. We analyzed maturity transformation, mapped the bank balance sheet architecture, and traced the regulatory history of early Basel frameworks.</p>
+            
+            <div class="grid-2">
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-box">
+                        <div class="highlight-title">Core Takeaways for Your Analytical Review:</div>
+                        <ul>
+                            <li>Banks create endogenous liquidity but remain exposed to severe maturity mismatches.</li>
+                            <li>The Loan portfolio is the primary risk engine; the ACL cushion must be continuously monitored against provisions.</li>
+                            <li>Regulatory capital serves as an absolute threshold constraint against unexpected insolvency events.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col" style="width: 50%;">
+                    <div class="highlight-box accent">
+                        <div class="highlight-title">What Awaits Tomorrow (Day 2):</div>
+                        <p>We transition from institutional macro-mechanics directly down to the target borrower level. We look at:</p>
+                        <ul>
+                            <li>Defining credit defaults and exposure metrics.</li>
+                            <li>Operationalizing the <strong>5 C's of Credit</strong>.</li>
+                            <li>Structuring funded vs. non-funded credit facilities.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer clearfix">
+            <div class="footer-left">Banking & Credit Risk Analysis &bull; Day 1</div>
+            <div class="footer-right">Institutional Training Framework</div>
+        </div>
+    </div>
+
+</body>
+</html>
